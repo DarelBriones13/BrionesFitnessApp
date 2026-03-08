@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Icons</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            text-align: center;
+            background: #1a1a1a;
+            color: white;
+        }
+        canvas {
+            border: 2px solid #e60000;
+            margin: 20px;
+            border-radius: 20px;
+        }
+        button {
+            background: #e60000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            margin: 10px;
+            color: white;
+        }
+        button:hover {
+            background: #ff5a00;
+        }
+        h1 {
+            color: #e60000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Icon Generator</h1>
+    <p>Click the buttons below to download the app icons</p>
+    
+    <canvas id="canvas192" width="192" height="192"></canvas>
+    <canvas id="canvas512" width="512" height="512"></canvas>
+    
+    <br>
+    <button onclick="downloadIcon(192)">Download 192x192 Icon</button>
+    <button onclick="downloadIcon(512)">Download 512x512 Icon</button>
+    
+    <script>
+        function drawIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+            
+            // Background - dark gradient
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#2a2a2a');
+            gradient.addColorStop(1, '#1a1a1a');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw barbell
+            const scale = size / 192;
+            const centerX = size / 2;
+            const centerY = size / 2;
+            
+            // Barbell bar (horizontal)
+            ctx.fillStyle = '#888888';
+            ctx.fillRect(40 * scale, (centerY - 6 * scale), 112 * scale, 12 * scale);
+            
+            // Left weight plates
+            ctx.fillStyle = '#e60000';
+            ctx.fillRect(20 * scale, (centerY - 25 * scale), 30 * scale, 50 * scale);
+            ctx.fillStyle = '#ff5a00';
+            ctx.fillRect(15 * scale, (centerY - 20 * scale), 5 * scale, 40 * scale);
+            
+            // Right weight plates
+            ctx.fillStyle = '#e60000';
+            ctx.fillRect(142 * scale, (centerY - 25 * scale), 30 * scale, 50 * scale);
+            ctx.fillStyle = '#ff5a00';
+            ctx.fillRect(172 * scale, (centerY - 20 * scale), 5 * scale, 40 * scale);
+            
+            // Grips (textured sections)
+            ctx.fillStyle = '#ffeea4';
+            for (let i = 0; i < 3; i++) {
+                ctx.fillRect((70 + i * 8) * scale, (centerY - 8 * scale), 4 * scale, 16 * scale);
+                ctx.fillRect((100 + i * 8) * scale, (centerY - 8 * scale), 4 * scale, 16 * scale);
+            }
+            
+            // Add shine effect on weights
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.fillRect(22 * scale, (centerY - 23 * scale), 8 * scale, 20 * scale);
+            ctx.fillRect(144 * scale, (centerY - 23 * scale), 8 * scale, 20 * scale);
+            
+            // Text
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `bold ${28 * scale}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText('WORKOUT', centerX, 145 * scale);
+            
+            ctx.font = `${18 * scale}px Arial, sans-serif`;
+            ctx.fillStyle = '#e60000';
+            ctx.fillText('SPLITS', centerX, 168 * scale);
+            
+            // Add subtle shadow to text
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+            ctx.shadowBlur = 4 * scale;
+            ctx.shadowOffsetX = 2 * scale;
+            ctx.shadowOffsetY = 2 * scale;
+        }
+        
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Draw icons on load
+        window.addEventListener('load', () => {
+            drawIcon(192);
+            drawIcon(512);
+        });
+    </script>
+</body>
+</html>
